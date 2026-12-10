@@ -1,11 +1,19 @@
-# 📄 SmartDoc — Ask your company documents anything
+# 📄 DocCite — Ask your company documents anything
 
-Employees waste time hunting for answers buried in PDFs. SmartDoc lets them ask
+![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-vector%20store-orange)
+![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991?logo=openai&logoColor=white)
+
+<!-- Screenshot: add a capture of the Ask Documents page here, e.g. ![DocCite](docs/ask.png) -->
+
+Employees waste time hunting for answers buried in PDFs. DocCite lets them ask
 a question in plain English and get a short answer **with a citation showing
 exactly which document, page and section it came from** — so the answer can be
 verified, not just trusted.
 
-If the answer isn't in the documents, SmartDoc says *"I don't know"* rather than
+If the answer isn't in the documents, DocCite says *"I don't know"* rather than
 making something up.
 
 Three pages: **Ask Documents** (answers, streamed, with follow-up questions and a
@@ -25,7 +33,7 @@ python3 -m venv .venv
 cp .env.example .env
 #    then edit .env and paste your key
 
-# 3. Create seven sample PDFs (skip if you're using your own)
+# 3. Create the sample PDFs (skip if you're using your own)
 .venv/bin/python make_sample_pdfs.py
 
 # 4. Build the search index
@@ -42,10 +50,14 @@ To use your own documents: drop PDFs into `documents/` and re-run
 and drag them onto the **Document Library** page, which indexes each one as it
 arrives.
 
-The seven sample PDFs are invented policies for a fictional company. Six use
+The eight sample PDFs are invented policies for a fictional company, Northwind
+Technologies — every name, date and document number in them is made up. Seven use
 numbered headings (`2. Annual Leave`); `vendor_procurement_sop.pdf` deliberately
 uses unnumbered ALL-CAPS headings instead, so the corpus proves the chunker
-isn't tuned to a single document format.
+isn't tuned to a single document format. `workplace_conduct_policy.pdf` opens
+with a version table whose cells wrap mid-name, the case real policy PDFs throw
+at a chunker. `documents/` also ships a synthetic operations register, a
+table-heavy PDF used by the register tests.
 
 ---
 
@@ -143,7 +155,7 @@ Two guards keep this narrow:
   payroll cut-off dates"* is a question about a topic, and searching for that
   topic answers it better, so anything over 12 words takes the normal path
   (`rag.is_summary_request`).
-- **A document has to be chosen.** Asked with "All Documents" selected, SmartDoc
+- **A document has to be chosen.** Asked with "All Documents" selected, DocCite
   asks which one rather than summarising a blend of every policy at once.
 
 One honest wrinkle: everywhere else a citation's score is a measured cosine
@@ -309,8 +321,8 @@ Five independent layers, because a prompt alone is not enough:
 4. **Absent identifiers** — a question naming a code or date that appears in no
    chunk is refused outright, whatever the distance says. This is the one case a
    threshold cannot catch: `NW-HR-PL-99` does not exist, but it embeds
-   0.266 from the HR Security Policy — all but identical to the 0.267 the real
-   `NW-HR-PL-15` gets, because one digit is not a difference in meaning.
+   almost exactly as close to the workplace conduct policy as the real
+   `NW-HR-PL-15` does, because one digit is not a difference in meaning.
    Answering from the policy that does exist would quietly attribute it the
    wrong document number.
 5. **A post-check** — if the model refuses anyway, we strip the citations, so an
@@ -337,7 +349,7 @@ Being honest about the limits:
 - **Bare first names.** A question about *"John's request"* is not refused when
   the documents contain no John, because one capitalised word cannot be told
   apart from a synonym — and *"Grievance"* is equally absent from the vocabulary
-  while the POSH policy answers it perfectly. Full names (*"John Smith"*) and
+  while the workplace conduct policy answers it perfectly. Full names (*"John Smith"*) and
   codes are refused correctly; a lone first name reaches the distance guard
   alone. See `lexical.mentions_value`.
 - **A name we hold but do not explain.** Retrieval finding a name is not the same
@@ -423,7 +435,7 @@ each time.
 ## Project layout
 
 ```
-smartdoc/
+doccite/
 ├── documents/                  ← put your PDFs here (or upload them in the UI)
 ├── chroma_db/                  ← generated vector index (git-ignored)
 ├── backend/
@@ -447,7 +459,7 @@ smartdoc/
 ├── app.py                      Streamlit entry point and navigation
 ├── ingest.py                   build the index from documents/
 ├── view_db.py                  inspect what is stored, from the terminal
-├── make_sample_pdfs.py         generate the seven sample PDFs
+├── make_sample_pdfs.py         generate the eight sample PDFs
 ├── run.sh                      start backend + UI together
 ├── requirements.txt
 ├── .env.example                template — safe to commit

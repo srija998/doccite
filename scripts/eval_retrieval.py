@@ -59,7 +59,7 @@ NATURAL = [
     ("What are employee responsibilities for information security?", "security"),
     ("Which requests are Pending Approval?", "Pending Approval"),
     ("Who owns the quarterly office maintenance and equipment inspection?", "Facilities Team"),
-    ("What happens during background verification?", "verification"),
+    ("What happens if a harassment complaint is proven?", "proven"),
 ]
 
 OUT = [
@@ -85,7 +85,7 @@ ABSENT = [
 
 # A known limit, reported rather than asserted. One capitalised word cannot be
 # told apart from a synonym: "John" and "Grievance" look identical to the index,
-# and "Grievance" is out of vocabulary here yet the POSH policy answers it at
+# and "Grievance" is out of vocabulary here yet the workplace conduct policy answers it at
 # 0.749. Rejecting on a single unknown capitalised word would cost more than it
 # saves, so a bare first name still reaches the distance guard alone.
 UNPROTECTED = [

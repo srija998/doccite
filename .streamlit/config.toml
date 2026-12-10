@@ -1,4 +1,4 @@
-# Locks SmartDoc to a light, white-background theme regardless of the
+# Locks DocCite to a light, white-background theme regardless of the
 # viewer's OS dark-mode setting. CSS alone cannot do this reliably, because
 # Streamlit picks base colours before any custom CSS is applied.
 

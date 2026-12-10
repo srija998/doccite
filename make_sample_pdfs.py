@@ -1,16 +1,17 @@
-"""Generate six sample company PDFs in documents/ so the project runs out of the box.
+"""Generate eight sample company PDFs in documents/ so the project runs out of the box.
 
-These are invented policies for a fictional company (Northwind Technologies).
-Replace them with your own PDFs whenever you like - nothing in the pipeline is
-specific to these files.
+These are invented policies for a fictional company (Northwind Technologies);
+every name, date and document number in them is made up. Replace them with your
+own PDFs whenever you like - nothing in the pipeline is specific to these files.
 
 Run with:  python make_sample_pdfs.py
 """
 
+from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from backend.config import DOCUMENTS_DIR
 
@@ -373,7 +374,76 @@ DOCUMENTS = {
             ),
         ],
     ),
+    "workplace_conduct_policy.pdf": (
+        "Northwind Technologies - Workplace Conduct and Anti-Harassment Policy",
+        [
+            (
+                "1. Purpose and Scope",
+                "This policy, document number NW-HR-PL-15, applies to all employees, "
+                "contractors, interns and visitors at any Northwind office, client site "
+                "or work event, including online meetings and work chat channels.",
+            ),
+            (
+                "2. Definition of Sexual Harassment",
+                "Sexual harassment means any unwelcome conduct of a sexual nature, "
+                "whether physical, verbal, written or visual, including unwelcome "
+                "advances, requests for favours, remarks about appearance, sharing of "
+                "explicit material, or any conduct that creates an intimidating or "
+                "hostile working environment. Intent does not matter; impact does.",
+            ),
+            (
+                "3. Internal Committee",
+                "Complaints are heard by the Internal Committee, which has four members: "
+                "Riya Mehta, Head of People, as Presiding Officer, two employees from "
+                "different departments, and one external member from an NGO familiar "
+                "with workplace harassment issues. At least half the members are women. "
+                "Members serve a term of three years.",
+            ),
+            (
+                "4. Grievance and Complaint Procedure",
+                "A complaint may be made in writing to the Internal Committee within "
+                "three months of the incident. The committee acknowledges it within 2 "
+                "business days and completes its inquiry within 90 days. Both parties "
+                "are heard, and the identity of everyone involved is kept confidential.",
+            ),
+            (
+                "5. Outcome of an Inquiry",
+                "If a complaint is proven, the committee recommends action proportionate "
+                "to the conduct, ranging from a written warning to termination of "
+                "employment. A complaint found to be knowingly false may itself lead to "
+                "disciplinary action. Retaliation against a complainant or witness is "
+                "treated as serious misconduct.",
+            ),
+        ],
+    ),
 }
+
+# Optional document-control table placed under a document's title, the way real
+# policies record who wrote and approved each version. Names and dates are
+# fictional. The line break inside a cell is deliberate: real PDF tables wrap
+# names across lines, and the chunker has to cope with that.
+CONTROL_TABLES = {
+    "workplace_conduct_policy.pdf": [
+        ["Version", "Date", "Prepared by", "Approved by", "Change"],
+        ["1.0", "11-Jun-2024", "Riya<br/>Mehta / Neha Singh", "Rohan Kapoor", "Initial release"],
+        ["2.0", "20-Dec-2025", "Kiran Rao", "Rohan Kapoor", "Internal Committee terms updated"],
+    ],
+}
+
+
+def control_table(rows: list, style: ParagraphStyle) -> Table:
+    cells = [[Paragraph(value, style) for value in row] for row in rows]
+    table = Table(cells, colWidths=[1.8 * cm, 2.8 * cm, 3.8 * cm, 3 * cm, 5.2 * cm])
+    table.setStyle(
+        TableStyle(
+            [
+                ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#eeeeee")),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ]
+        )
+    )
+    return table
 
 
 def build_pdf(filename: str, title: str, sections: list) -> None:
@@ -393,6 +463,9 @@ def build_pdf(filename: str, title: str, sections: list) -> None:
     )
 
     story = [Paragraph(title, title_style)]
+    if filename in CONTROL_TABLES:
+        story.append(control_table(CONTROL_TABLES[filename], body_style))
+        story.append(Spacer(1, 0.5 * cm))
     for heading, body in sections:
         story.append(Paragraph(heading, heading_style))
         story.append(Paragraph(body, body_style))

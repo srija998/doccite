@@ -30,7 +30,7 @@ UPLOAD_PROBLEMS = {
     "encrypted": "This PDF is password-protected, so its text cannot be read.",
     "scanned": (
         "No text could be extracted. This looks like a scan or a photo — "
-        "SmartDoc needs a PDF with a real text layer."
+        "DocCite needs a PDF with a real text layer."
     ),
 }
 

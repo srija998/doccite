@@ -1,4 +1,4 @@
-"""All tunable settings for SmartDoc live here, in one place.
+"""All tunable settings for DocCite live here, in one place.
 
 Nothing secret is stored in this file. Secrets are read from the .env file,
 which is git-ignored (see .gitignore).

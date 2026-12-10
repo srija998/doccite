@@ -11,7 +11,7 @@ from ui import api, components, library_ui
 components.page_header(
     "📚",
     "Document Library",
-    "Upload, inspect and re-index the documents SmartDoc answers from.",
+    "Upload, inspect and re-index the documents DocCite answers from.",
 )
 
 library_ui.show_upload_results()

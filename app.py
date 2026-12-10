@@ -1,4 +1,4 @@
-"""SmartDoc - entry point.
+"""DocCite - entry point.
 
 This file does three things and nothing else: set the page up, load the theme,
 and declare the navigation. Each page lives in views/, and the code they share
@@ -15,7 +15,7 @@ import streamlit as st
 from ui.theme import apply_theme
 
 st.set_page_config(
-    page_title="SmartDoc — Ask your documents",
+    page_title="DocCite — Ask your documents",
     page_icon="📄",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -42,7 +42,7 @@ sidebar_status()
 st.sidebar.markdown(
     '<p class="sd-footnote">Answers are drawn only from the indexed documents, '
     "and each one carries a page-level citation. If the documents don't cover a "
-    "question, SmartDoc says so rather than guessing.</p>",
+    "question, DocCite says so rather than guessing.</p>",
     unsafe_allow_html=True,
 )
 

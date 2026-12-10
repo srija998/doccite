@@ -193,9 +193,9 @@ class LexicalIndex:
 
         Positive evidence that the thing asked about does not exist here, and the
         one signal the distance guard cannot produce. Asked about
-        "NW-HR-PL-99", the embedding lands 0.266 from the HR Security
-        Policy - all but identical to the 0.267 it gives the real
-        "NW-HR-PL-15", because one digit is not a difference in meaning.
+        "NW-HR-PL-99", the embedding lands almost exactly as close to the
+        workplace conduct policy as it does for the real "NW-HR-PL-15",
+        because one digit is not a difference in meaning.
         No distance threshold can separate those, so answering from the policy
         that does exist would quietly attribute it the wrong document number.
 

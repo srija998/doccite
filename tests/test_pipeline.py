@@ -351,9 +351,14 @@ def test_an_ordinary_question_never_reaches_the_keyword_leg():
 
 
 def test_a_common_capitalised_phrase_is_not_an_anchor():
-    """"Internal Committee" is in 26 chunks - a subject, not an identifier. If it
-    admitted chunks, it would drag 26 of them past the distance guard."""
-    index = lexical.get_index(vector_store._corpus()[1])
+    """A capitalised phrase that runs through many chunks is a subject, not an
+    identifier. If it admitted chunks, it would drag all of them past the
+    distance guard. Built on its own corpus so the result does not depend on
+    which documents happen to be in the folder."""
+    chunks = ["The Internal Committee hears every complaint."] * 4 + [
+        f"Unrelated section {n} about annual leave." for n in range(6)
+    ]
+    index = lexical.LexicalIndex(chunks)
     assert index.value_terms("Who is on the Internal Committee?") == []
 
 

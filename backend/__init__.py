@@ -1,1 +1,1 @@
-"""SmartDoc backend: chunking, embeddings, retrieval and answer generation."""
+"""DocCite backend: chunking, embeddings, retrieval and answer generation."""

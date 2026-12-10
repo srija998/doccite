@@ -7,7 +7,7 @@ touching any markup.
 import streamlit as st
 
 INTRO = (
-    "SmartDoc is an AI assistant for your company's documents. Finding one "
+    "DocCite is an AI assistant for your company's documents. Finding one "
     "policy detail normally means opening several PDFs and scrolling through "
     "pages that all look alike. Instead, upload your documents once and ask "
     "questions in plain English, the way you would ask a colleague. Every "
@@ -47,7 +47,7 @@ def _cards(items: list) -> str:
 
 
 def intro():
-    _title("About SmartDoc")
+    _title("About DocCite")
     st.markdown(f'<p class="sd-lead">{INTRO}</p>', unsafe_allow_html=True)
 
 
@@ -57,5 +57,5 @@ def capabilities():
 
 
 def benefits():
-    _title("Why SmartDoc?")
+    _title("Why DocCite?")
     st.markdown(f'<div class="sd-cards">{_cards(BENEFITS)}</div>', unsafe_allow_html=True)

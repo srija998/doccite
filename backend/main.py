@@ -27,7 +27,7 @@ from backend.config import (
 )
 
 app = FastAPI(
-    title="SmartDoc API",
+    title="DocCite API",
     description="Ask questions in plain English, get cited answers from your PDFs.",
     version="1.0.0",
 )

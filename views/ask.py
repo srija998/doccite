@@ -212,7 +212,7 @@ def stream_new_answer(question: str, source=None) -> dict:
 
 components.page_header(
     "📄",
-    "SmartDoc",
+    "DocCite",
     "Ask your company documents anything — every answer is cited to the page.",
 )
 
@@ -230,7 +230,7 @@ question = typed or st.session_state.pop("pending_question", None)
 if not st.session_state.chat and not question:
     st.markdown(
         '<div class="sd-welcome"><h3>Ask in plain English</h3>'
-        "<p>SmartDoc searches your documents by meaning rather than keywords, then "
+        "<p>DocCite searches your documents by meaning rather than keywords, then "
         "answers using only what it found — with the document, page and section "
         "shown under every answer so you can check it yourself.</p>"
         "<p style='margin-top:.7rem'>Follow-up questions work too: ask "

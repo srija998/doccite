@@ -16,7 +16,7 @@ from backend.vector_store import get_collection
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Inspect the SmartDoc vector index.")
+    parser = argparse.ArgumentParser(description="Inspect the DocCite vector index.")
     parser.add_argument("--full", action="store_true", help="print each chunk in full")
     parser.add_argument("--vectors", action="store_true", help="print embedding numbers")
     parser.add_argument("--find", metavar="TEXT", help="only chunks containing TEXT")
